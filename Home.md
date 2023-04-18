@@ -7,8 +7,8 @@
    4. Credentials.
 
 2. Examples include:
-   1. Pull DV360 API Partners, Advertisers, and LineItems.
-   1. Pull DV360 Reports.
+   1. [[DV360 API Example|DV360 API Example]]
+   1. [[DV360 Report Example|DV360 Report Example]]
    1. Pull DV360 Creatives assigned to LineItems.
 
 3. Extend BQFlow to include other APIS.
