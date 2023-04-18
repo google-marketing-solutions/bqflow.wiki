@@ -2,7 +2,7 @@
 
 We had a project where the client needed to build a DV360 data warehouse fast.  This example shows how to download various DV360 endpoints from partner down to creative.  The workflow includes a few tricks for doing recursive API calls based on earlier loaded data, paginating API endpoints that can only take a finite number of identifiers, and applying filters to reduce the size of the calls.
 
-##DV360 API Endpoints
+## DV360 API Endpoints
 
 Each one of these are replicated to a table in BigQuery:
   * [partners.list](https://developers.google.com/display-video/api/reference/rest/v2/partners/list)
