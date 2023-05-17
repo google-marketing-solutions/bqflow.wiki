@@ -9,7 +9,8 @@
 2. Examples include:
    1. [[DV360 API Example|DV360 API Example]]
    1. [[DV360 Report Example|DV360 Report Example]]
+   1. [[Incremental Load Example|Incremental Load Example]]
 
 3. Extend BQFlow to include other APIS.
-   1. Coming Soon.
+   1. Just add a task and pass parameters, any python you want.
 
