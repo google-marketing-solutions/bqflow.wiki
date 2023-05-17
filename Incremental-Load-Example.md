@@ -4,7 +4,7 @@ Sometimes you need to load only what's new, this requires merging data.  BQFlow 
 
 Just add **"merge":[column list]** to any result configuration in the workflows. 
 
-## DV360 Creative Example
+### DV360 Creative Example
 For example in DV360 the Creatives API endpoint is very slow at 200 records at a time, loading thousands of creatives takes hours.  The solution is to load ONLY what's been updated since the last load using the **updateTime** field. 
 
 1. Call the [advertisers.creatives.list](https://developers.google.com/display-video/api/reference/rest/v2/advertisers.creatives/list) API.
