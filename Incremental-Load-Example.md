@@ -35,7 +35,7 @@ For example in DV360 the Creatives API endpoint is very slow at 200 records at a
       "results": {
         "bigquery": {
           "auth": "service",
-          "dataset": "pub_dv360",
+          "dataset": "merge_dv360",
           "table": "DV360_Creatives",
           "merge":["creativeId"]
         } 
