@@ -9,7 +9,6 @@ The [README](/google/bqflow#readme) file covers:
 
 
 # Example Workflows
-
 Use these as a reference to learn about workflows and time saving patterns.
 
    1. [[DV360 API Example|DV360 API Example]]
@@ -28,6 +27,8 @@ Use these as a reference to learn about workflows and time saving patterns.
    1. [util](/google/bqflow/blob/main/bqflow/util/) - Folder containing common functions used by tasks. __Add new generic code here.__ 
 
 # Solutions Built By Google
+The following are solutions published by the Google gTech team, **you will have to request access to each asset**:
+
    1. [DV360 Line Item To Creative Append](https://drive.google.com/corp/drive/folders/1ADvDcPTlJtyGpcua2vifYOzIKzkkO3qa)
       - A robot that automatically assigns trafficked creatives to line items based on a naming convention (PRISMA compatible).
    1. [DV360 Line Item And Creative Audit](https://drive.google.com/corp/drive/folders/1ADvDcPTlJtyGpcua2vifYOzIKzkkO3qa)
