@@ -15,7 +15,7 @@ Use these as a reference to learn about workflows and time saving patterns.
    1. [[DV360 Report Example|DV360 Report Example]]
    1. [[SA360 Report Example|SA360 Report Example]] (With Agency Level Pulls)
    1. [[Incremental Load Example|Incremental Load Example]]
-   1. [[Calling An API Filter In Segments|Calling An API Filter In Segments]]
+   1. [[Calling An API In Batches|Calling An API In Batches]]
 
 # Simple Architecture
    1. [auth.py](/google/bqflow/blob/main/bqflow/auth.py) - Helper to generate optional user credentials.
