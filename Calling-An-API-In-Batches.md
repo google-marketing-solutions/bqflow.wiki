@@ -4,7 +4,7 @@ Often the need arises to call an API in batches, loading for example 1000 object
 
 BQFlow allows you to batch call the API.  Under the hood it will make multiple API calls and serialize the data into the same BigQuery table specified in the workflow. Since every call has the same schema, it all just works.  To accomplish batched calls, the BQFlow task below performs several steps:
 
-  1. The inner query numbers each row, we pick lineItemId as the key arbitrarily, each row being uniquely numbered is important.
+  1. The inner query numbers each row uniquely within each advertiser (api batch parameter), we pick lineItemId as the key arbitrarily.
   1. The outer query uses ARRAY_AGG to batch several ids into the **lineItemIds[]** parameter.
   1. The outer call also uses the [PARTITION OVER windowing](https://cloud.google.com/bigquery/docs/reference/standard-sql/window-function-calls#compute_a_moving_average) feature to get the **current row plus 49 following rows**.
   1. The outer rows are [QUALIFIED](https://cloud.google.com/bigquery/docs/reference/standard-sql/query-syntax#qualify_clause) to grab only the **50th row** so our batches don't overlap.
