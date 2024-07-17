@@ -23,33 +23,36 @@ python3 bqflow/bqflow/run.py workflow.json -s $SERVICE_JSON -p $PROJECT_ID
 {
   "tasks": [
     { "dataset": {
-      "description":"Create my dataset.",
+      "description":"Create pacing dataset.",
       "auth": "service",
-      "dataset": "my_dv360"
+      "dataset": "pacing_dv360"
     }},
-    { "dbm":{
-      "description":"Create DV Report: My - Invalid",
+    { "dv_report":{
+      "description":"Create Pacing Dashboard Report",
       "auth":"service",
       "report":{
         "filters": {
           "FILTER_PARTNER": {
             "single_cell":true,
-            "values":["12345"]
+            "values":["1234"]
           }
         },
         "body":{
           "metadata": {
-            "title": "My - Invalid",
-            "dataRange": { "range":"LAST_30_DAYS" },
+            "title": "Pacing Dashboard Report",
+            "dataRange": { "range":"LAST_90_DAYS" },
             "format": "CSV"
           },
           "params": {
             "type": "STANDARD",
             "filters": [],
             "groupBys": [
+              "FILTER_DATE",
               "FILTER_ADVERTISER_CURRENCY",
               "FILTER_ADVERTISER",
-              "FILTER_MEDIA_PLAN"
+              "FILTER_MEDIA_PLAN",
+              "FILTER_INSERTION_ORDER",
+              "FILTER_LINE_ITEM"
             ],
             "metrics": [
               "METRIC_BILLABLE_IMPRESSIONS",
@@ -62,86 +65,24 @@ python3 bqflow/bqflow/run.py workflow.json -s $SERVICE_JSON -p $PROJECT_ID
         }
       }
     }},
-    { "dbm":{
-      "description":"Create DV Report: My - Inventory",
+    { "dv_report":{
+      "description":"Fetch Pacing Dashboard Report",
       "auth":"service",
       "report":{
-        "filters": {
-          "FILTER_PARTNER": {
-            "single_cell":true,
-            "values":["12345"]
-          }
-        },
-        "body":{
-          "metadata": {
-            "title": "My - Inventory",
-            "dataRange": { "range":"LAST_30_DAYS" },
-            "format": "CSV"
-          },
-          "params": {
-            "type": "STANDARD",
-            "filters": [],
-            "groupBys": [
-              "FILTER_ADVERTISER_CURRENCY",
-              "FILTER_ADVERTISER",
-              "FILTER_INVENTORY_SOURCE_ID",
-              "FILTER_INVENTORY_COMMITMENT_TYPE",
-              "FILTER_INVENTORY_DELIVERY_METHOD",
-              "FILTER_INVENTORY_SOURCE_TYPE",
-              "FILTER_PUBLIC_INVENTORY"
-            ],
-            "metrics": [
-              "METRIC_BILLABLE_IMPRESSIONS",
-              "METRIC_TOTAL_MEDIA_COST_ADVERTISER"
-            ],
-            "options": {
-              "includeOnlyTargetedUserLists": false
-            }
-          }
-        }
-      }
-    }},
-    { "dbm":{
-      "description":"Fetch DV Report: My - Invalid",
-      "auth":"service",
-      "report":{
-        "name":"My - Invalid"
+        "name":"Pacing Dashboard Report"
       },
       "out":{
         "bigquery":{
           "auth":"service",
-          "dataset":"my_dv360",
-          "table":"Report_My_Invalid",
+          "dataset":"pacing_dv360",
+          "table":"Report_Pacing_Dashboard",
           "schema":[
+            { "name": "Report_Day", "type": "DATE" },
             { "name": "Advertiser_Currency", "type": "STRING" },
             { "name": "Advertiser_Id", "type": "INTEGER" },
             { "name": "Campaign_Id", "type": "INTEGER" },
-            { "name": "Billable_Impressions", "type": "FLOAT" },
-            { "name": "Invalid_Impressions", "type": "FLOAT" }
-          ],
-          "header":true
-        }
-      }
-    }},
-    { "dbm":{
-      "description":"Fetch DV Report: My - Inventory",
-      "auth":"service",
-      "report":{
-        "name":"My - Inventory"
-      },
-      "out":{
-        "bigquery":{
-          "auth":"service",
-          "dataset":"my_dv360",
-          "table":"Report_My_Inventory",
-          "schema":[
-            { "name": "Advertiser_Currency", "type": "STRING" },
-            { "name": "Advertiser_Id", "type": "INTEGER" },
-            { "name": "Inventory_Source_Id", "type": "INTEGER", "mode": "NULLABLE" },
-            { "name": "Inventory_Commitment", "type": "STRING" },
-            { "name": "Inventory_Delivery_Method", "type": "STRING" },
-            { "name": "Inventory_Source_Type", "type": "STRING" },
-            { "name": "Public_Inventory", "type": "STRING" },
+            { "name": "InsertionOrder_Id", "type": "INTEGER" },
+            { "name": "LineItem_Id", "type": "INTEGER" },
             { "name": "Billable_Impressions", "type": "FLOAT" },
             { "name": "Total_Media_Cost_Advertiser_Currency", "type": "FLOAT" }
           ],
