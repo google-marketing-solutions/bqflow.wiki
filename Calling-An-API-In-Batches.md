@@ -14,7 +14,7 @@ BQFlow allows you to batch call the API.  Under the hood it will make multiple A
 { "google_api": {
   "description":"Pull lineitem targeting",
   "api": "displayvideo",
-  "version": "v2",
+  "version": "v3",
   "auth": "user",
   "function": "advertisers.lineItems.bulkListAssignedTargetingOptions",
   "iterate": true,
