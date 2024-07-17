@@ -14,7 +14,7 @@ For example in DV360 the Creatives API endpoint is very slow at 200 records at a
     { "google_api": {
       "description":"Pull creatives.",
       "api": "displayvideo",
-      "version": "v2",
+      "version": "v3",
       "auth": "service",
       "function": "advertisers.creatives.list",
       "iterate": true,
