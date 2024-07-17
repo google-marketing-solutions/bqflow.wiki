@@ -33,6 +33,7 @@ python3 bqflow/bqflow/run.py workflow.json -s $SERVICE_JSON -p $PROJECT_ID
     { "google_api": {
       "description":"Pull my partners.",
       "api": "displayvideo",
+      "version": "v3",
       "auth": "service",
       "function": "partners.list",
       "iterate": true,
@@ -43,12 +44,12 @@ python3 bqflow/bqflow/run.py workflow.json -s $SERVICE_JSON -p $PROJECT_ID
           "dataset": "my_dv360",
           "table": "DV360_Partners"
         }
-      },
-      "version": "v2"
+      }
     }},
     { "google_api": {
       "description":"Pull my advertiser.",
       "api": "displayvideo",
+      "version": "v3",
       "auth": "service",
       "function": "advertisers.list",
       "iterate": true,
@@ -65,12 +66,12 @@ python3 bqflow/bqflow/run.py workflow.json -s $SERVICE_JSON -p $PROJECT_ID
           "dataset": "my_dv360",
           "table": "DV360_Advertisers"
         }
-      },
-      "version": "v2"
+      }
     }},
     { "google_api": {
       "description":"Pull my line items.",
       "api": "displayvideo",
+      "version": "v3",
       "auth": "service",
       "function": "advertisers.lineItems.list",
       "iterate": true,
@@ -87,12 +88,12 @@ python3 bqflow/bqflow/run.py workflow.json -s $SERVICE_JSON -p $PROJECT_ID
           "dataset": "my_dv360",
           "table": "DV360_LineItems"
         }
-      },
-      "version": "v2"
+      }
     }},
     { "google_api": {
       "description":"Pull my campaigns.",
       "api": "displayvideo",
+      "version": "v3",
       "auth": "service",
       "function": "advertisers.campaigns.list",
       "iterate": true,
@@ -109,12 +110,12 @@ python3 bqflow/bqflow/run.py workflow.json -s $SERVICE_JSON -p $PROJECT_ID
           "dataset": "my_dv360",
           "table": "DV360_Campaigns"
         }
-      },
-      "version": "v2"
+      }
     }},
     { "google_api": {
       "description":"Pull my campaign targeting",
       "api": "displayvideo",
+      "version": "v3",
       "auth": "service",
       "function": "advertisers.campaigns.listAssignedTargetingOptions",
       "iterate": true,
@@ -140,12 +141,12 @@ python3 bqflow/bqflow/run.py workflow.json -s $SERVICE_JSON -p $PROJECT_ID
           "dataset": "my_dv360",
           "table": "DV360_Campaigns_Targeting"
         }
-      },
-      "version": "v2"
+      }
     }},
     { "google_api": {
       "description":"Pull my lineitem targeting",
       "api": "displayvideo",
+      "version": "v3",
       "auth": "service",
       "function": "advertisers.lineItems.bulkListAssignedTargetingOptions",
       "iterate": true,
@@ -174,12 +175,12 @@ python3 bqflow/bqflow/run.py workflow.json -s $SERVICE_JSON -p $PROJECT_ID
           "dataset": "my_dv360",
           "table": "DV360_LineItems_Targeting"
         }
-      },
-      "version": "v2"
+      }
     }},
     { "google_api": {
       "description":"Pull my inventory sources.",
       "api": "displayvideo",
+      "version": "v3",
       "auth": "service",
       "function": "inventorySources.list",
       "iterate": true,
@@ -196,12 +197,12 @@ python3 bqflow/bqflow/run.py workflow.json -s $SERVICE_JSON -p $PROJECT_ID
           "dataset": "my_dv360",
           "table": "DV360_Inventory_Sources"
         }
-      },
-      "version": "v2"
+      }
     }},
     { "google_api": {
       "description":"Pull my creatives.",
       "api": "displayvideo",
+      "version": "v3",
       "auth": "user",
       "function": "advertisers.creatives.list",
       "iterate": true,
@@ -231,8 +232,7 @@ python3 bqflow/bqflow/run.py workflow.json -s $SERVICE_JSON -p $PROJECT_ID
           "dataset": "my_dv360",
           "table": "DV360_Creatives"
         }
-      },
-      "version": "v2"
+      }
     }}
   ]
 }
