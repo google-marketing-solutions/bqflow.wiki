@@ -1,4 +1,4 @@
-Sometimes a key is missing in an API response that is passed in as a parameter in the request.  For example when loading Accounts in CM360, the profileId used to load that account is not present in the response.  BQFlow added a quick __append__ parameter that takes request values and inserts them into the response schema.
+Sometimes a key is missing in an API response that is passed in as a parameter in the request.  For example when [loading Accounts in CM360](https://developers.google.com/doubleclick-advertisers/rest/v4/accounts/get), the profileId used to load that account is not present in the [response](https://developers.google.com/doubleclick-advertisers/rest/v4/accounts#Account).  BQFlow added a quick __append__ parameter that takes request values and inserts them into the response schema.
 
 ```
 "append": [
