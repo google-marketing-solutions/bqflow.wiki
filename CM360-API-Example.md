@@ -6,7 +6,7 @@ We had a project where the client needed to build a CM360 data warehouse fast.  
 
 Each one of these are replicated to a table in BigQuery:
   * [userProfiles/list](https://developers.google.com/doubleclick-advertisers/rest/v4/userProfiles/list)
-  * [accounts/list](https://developers.google.com/doubleclick-advertisers/rest/v4/accounts/list) - Note __append__ to ad dprofileId.
+  * [accounts/list](https://developers.google.com/doubleclick-advertisers/rest/v4/accounts/list) - Note __append__ to add profileId.
   * [subaccounts/list](https://developers.google.com/doubleclick-advertisers/rest/v4/subaccounts/list)
   * [advertiserGroups/list](https://developers.google.com/doubleclick-advertisers/rest/v4/advertisers/list)
   * [advertiserGroups/list](https://developers.google.com/doubleclick-advertisers/rest/v4/advertiserGroups/list)
