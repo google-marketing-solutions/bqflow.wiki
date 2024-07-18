@@ -10,7 +10,41 @@ The [reporting API for DV360](https://developers.google.com/bid-manager/release-
   * The client set these up to run twice a day, so if the report did not complete in the first cycle, it will be downloaded later.
   * The identifiers could also been passed in as a BigQuery query.
   * For additional options including timeouts and deletes, see the [dv_api.py](/google/bqflow/blob/main/bqflow/task/dv_report.py) task. 
- 
+
+## Helper Tool
+
+Pull DV360 Report information directly from the API using a __dv.py__ inside BQFlow. We built this to make it easier to pull reports and add them to workflows. Uses include:
+
+1. Use the DV360 Ui to build the report then pull it.
+1. Pull someone elses report and integrate it into your workflow.
+1. Pull the schema for a report.
+1. Examine the data in the most recent report run.
+
+```
+python dv.py -h
+usage: dv.py [-h] [--user USER] [--service SERVICE] [--report REPORT] [--schema SCHEMA] [--sample SAMPLE] [--list] [--task TASK]
+
+Command line to help debug DV360 reports and build reporting tools.
+
+Examples:
+  To get list of reports: python dv.py --list -u [user credentials path]
+  To get report json: python dv.py --report [id] -u [user credentials path]
+  To get report schema: python dv.py --schema [id] -u [user credentials path]
+  To get report sample: python dv.py --sample [id] -u [user credentials path]
+
+optional arguments:
+  -h, --help            show this help message and exit
+  --user USER, -u USER  Path to USER credentials json file.
+  --service SERVICE, -s SERVICE
+                        Path to SERVICE credentials json file.
+  --report REPORT       report ID to pull json definition
+  --schema SCHEMA       report ID to pull schema format
+  --sample SAMPLE       report ID to pull sample data
+  --list                list reports
+  --task TASK           report ID to pull json task
+```
+
+
 ## Execution
 
 ```
