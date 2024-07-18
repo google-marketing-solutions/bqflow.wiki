@@ -53,7 +53,7 @@ optional arguments:
 ## Execution
 
 ```
-python3 bqflow/bqflow/run.py workflow.json -s $SERVICE_JSON -p $PROJECT_ID
+python3 bqflow/run.py workflow.json -s $SERVICE_JSON -p $PROJECT_ID
 ```
 
 ## Workflow
