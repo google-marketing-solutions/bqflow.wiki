@@ -17,7 +17,7 @@ Each one of these are replicated to a table in BigQuery:
 ## Execution
 
 ```
-python3 bqflow/bqflow/run.py workflow.json -s $SERVICE_JSON -p $PROJECT_ID
+python3 bqflow/run.py workflow.json -s $SERVICE_JSON -p $PROJECT_ID
 ```
 
 ## Workflow
