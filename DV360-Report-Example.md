@@ -65,6 +65,7 @@ python3 bqflow/run.py workflow.json -s $SERVICE_JSON -p $PROJECT_ID
     }},
     { "dv_report":{
       "description":"Create Pacing Dashboard Report",
+      "documentation":"https://developers.google.com/bid-manager/release-notes",
       "auth":"service",
       "report":{
         "filters": {
