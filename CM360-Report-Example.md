@@ -2,6 +2,8 @@
 
 A client needed to evaluate the performance of CM360 campaigns over the past 30 days on a continuous basis using a dashboard. By setting up the following workflow using the Vm method outlined in the README, the client was able to add custom logic in BigQuery, combine the data, and attach it to a dashboard.
 
+The CM360 handler __automatically detects the schema__ for the report, you __DO NOT NEED__ to specify a schema. If you supply a schema parameter inside __bigquery__, it will be used instead of the automated detection.
+
 ## CM360 Report Endpoints
 
 The [reporting API for CM360](https://developers.google.com/doubleclick-advertisers/rest/v4/reports) takes many combinations of parameters.  In this case the workflow first creates the reports.  Then in the las step attempts to download the reports. These can be combined into a single call by moving the __out__ part up to the first task.
@@ -58,72 +60,55 @@ python3 bqflow/bqflow/run.py workflow.json -s $SERVICE_JSON -p $PROJECT_ID
 
 ```
 {
-  "tasks": [
-    { "dataset": {
-      "description":"Create pacing dataset.",
-      "auth": "service",
-      "dataset": "pacing_dv360"
+  "tasks":[
+    { "dataset":{
+      "description":"Create a dataset for tables.",
+      "hour":[4],
+      "auth":"user",
+      "dataset":"my_cm360"
     }},
-    { "dv_report":{
-      "description":"Create Pacing Dashboard Report",
-      "auth":"service",
-      "report":{
-        "filters": {
-          "FILTER_PARTNER": {
-            "single_cell":true,
-            "values":["1234"]
-          }
-        },
-        "body":{
-          "metadata": {
-            "title": "Pacing Dashboard Report",
-            "dataRange": { "range":"LAST_90_DAYS" },
-            "format": "CSV"
+    { "cm_report": {
+      "description":"Create and pull a CM report.",
+      "documentation":"https://developers.google.com/doubleclick-advertisers/rest/v4/reports",
+      "auth": "user",
+      "report": {
+        "name": "BQFlow Test Report",
+        "account": "7480",
+        "body": {
+          "criteria": {
+            "dateRange": { "relativeDateRange": "LAST_7_DAYS" },
+            "dimensions": [
+              { "kind": "dfareporting#sortedDimension", "name": "date" },
+              { "kind": "dfareporting#sortedDimension", "name": "advertiserId" },
+              { "kind": "dfareporting#sortedDimension", "name": "campaignId" },
+              { "kind": "dfareporting#sortedDimension", "name": "platformType" }
+            ],
+            "metricNames": [
+              "impressions",
+              "mediaCost"
+            ]
           },
-          "params": {
-            "type": "STANDARD",
-            "filters": [],
-            "groupBys": [
-              "FILTER_DATE",
-              "FILTER_ADVERTISER_CURRENCY",
-              "FILTER_ADVERTISER",
-              "FILTER_MEDIA_PLAN",
-              "FILTER_INSERTION_ORDER",
-              "FILTER_LINE_ITEM"
-            ],
-            "metrics": [
-              "METRIC_BILLABLE_IMPRESSIONS",
-              "METRIC_TOTAL_MEDIA_COST_ADVERTISER"
-            ],
-            "options": {
-              "includeOnlyTargetedUserLists": false
-            }
-          }
+          "delivery": {
+            "emailOwner": false
+          },
+          "format": "CSV",
+          "schedule": {
+            "active": true,
+            "every": 10,
+            "expirationDate": "2024-05-24",
+            "repeats": "WEEKLY",
+            "repeatsOnWeekDays": [ "MONDAY" ],
+            "startDate": "2023-05-25",
+            "timezone": "America/New_York"
+          },
+          "type": "STANDARD"
         }
-      }
-    }},
-    { "dv_report":{
-      "description":"Fetch Pacing Dashboard Report",
-      "auth":"service",
-      "report":{
-        "name":"Pacing Dashboard Report"
       },
-      "out":{
-        "bigquery":{
-          "auth":"service",
-          "dataset":"pacing_dv360",
-          "table":"Report_Pacing_Dashboard",
-          "schema":[
-            { "name": "Report_Day", "type": "DATE" },
-            { "name": "Advertiser_Currency", "type": "STRING" },
-            { "name": "Advertiser_Id", "type": "INTEGER" },
-            { "name": "Campaign_Id", "type": "INTEGER" },
-            { "name": "InsertionOrder_Id", "type": "INTEGER" },
-            { "name": "LineItem_Id", "type": "INTEGER" },
-            { "name": "Billable_Impressions", "type": "FLOAT" },
-            { "name": "Total_Media_Cost_Advertiser_Currency", "type": "FLOAT" }
-          ],
-          "header":true
+      "out": {
+        "bigquery": {
+          "auth": "user",
+          "dataset": "my_cm360",
+          "table": "CM360_Report"
         }
       }
     }}
