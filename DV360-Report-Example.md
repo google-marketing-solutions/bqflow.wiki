@@ -2,6 +2,8 @@
 
 A client needed to evaluate the performance of DV360 campaigns over the past 30 days on a continuous basis using a dashboard. By setting up the following workflow using the Vm method outlined in the README, the client was able to add custom logic in BigQuery, combine the data, and attach it to a dashboard.
 
+We __strongly recommend adding a schema definition__ to ensure a consistent schema between report pulls.  If a schema is not provided, BigQuery will attempt to guess the schema, sometimes this causes field types to change.  Use the __Helper Tool__ described below to get the report schema.
+
 ## DV360 Report Endpoints
 
 The [reporting API for DV360](https://developers.google.com/bid-manager/release-notes) takes many combinations of parameters.  In this case the workflow first creates the reports.  Then in the last two steps attempts to download the reports.
@@ -48,7 +50,7 @@ optional arguments:
 ## Execution
 
 ```
-python3 bqflow/bqflow/run.py workflow.json -s $SERVICE_JSON -p $PROJECT_ID
+python3 bqflow/run.py workflow.json -s $SERVICE_JSON -p $PROJECT_ID
 ```
 
 ## Workflow
