@@ -15,8 +15,8 @@ The [reporting API for DV360](https://developers.google.com/bid-manager/release-
 
 Pull DV360 Report information directly from the API using a __dv.py__ inside BQFlow. We built this to make it easier to pull reports and add them to workflows. Uses include:
 
-1. Use the DV360 Ui to build the report then pull it.
-1. Pull someone elses report and integrate it into your workflow.
+1. Use the [DV360 UI](https://displayvideo.google.com/ng_nav/reporting) to build the report then pull it.
+1. Pull another persons report and integrate it into your workflow.
 1. Pull the schema for a report.
 1. Examine the data in the most recent report run.
 
