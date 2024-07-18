@@ -11,7 +11,7 @@ The [reporting API for CM360](https://developers.google.com/doubleclick-advertis
   * If the reports already exists, the first two steps are not performed, hence the reference by NAME instead of ID.
   * The client set these up to run twice a day, so if the report did not complete in the first cycle, it will be downloaded later.
   * The identifiers could also been passed in as a BigQuery query.
-  * For additional options including timeouts and deletes, see the [dv_api.py](/google/bqflow/blob/main/bqflow/task/dv_report.py) task. 
+  * For additional options including timeouts and deletes, see the [cm_api.py](/google/bqflow/blob/main/bqflow/task/cm_report.py) task. 
 
 ## Helper Tool
 
