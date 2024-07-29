@@ -31,8 +31,8 @@ python3 bqflow/run.py workflow.json -s $SERVICE_JSON -p $PROJECT_ID
       "dataset":"my_bq"
     }},
     { "bigquery": {
-      "auth": "user",
       "description":"Create simple view.",
+      "auth": "user",
       "from": {
         "query": "
           SELECT 'A' AS letter, 1 AS ones, false AS is_prime
@@ -49,8 +49,8 @@ python3 bqflow/run.py workflow.json -s $SERVICE_JSON -p $PROJECT_ID
       }
     }},
     { "bigquery": {
-      "auth": "user",
       "description":"Create simple view.",
+      "auth": "user",
       "from": {
         "query": "
           SELECT 'A' AS letter, 1 AS ones, false AS is_prime
