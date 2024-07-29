@@ -76,7 +76,7 @@ python3 bqflow/run.py workflow.json -s $SERVICE_JSON -p $PROJECT_ID
             overwrite = true,
             header = true,
             field_delimiter = '|')
-          AS (SELECT 'A' AS letter, 1 AS ones, false AS is_prime);
+          AS (SELECT * FROM `my_bq.BQ_Table`);
         "
       }
     }}
