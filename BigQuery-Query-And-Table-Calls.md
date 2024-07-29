@@ -65,6 +65,20 @@ python3 bqflow/run.py workflow.json -s $SERVICE_JSON -p $PROJECT_ID
         "dataset": "my_bq",
         "table": "BQ_Table"
       }
+    }},
+    { "bigquery":{
+      "description":"Export to storage using SQL statement",
+      "auth":"user",
+      "run":{
+        "query":"EXPORT DATA OPTIONS (
+            uri = 'gs://bq_storage_example/*.csv',
+            format = 'CSV',
+            overwrite = true,
+            header = true,
+            field_delimiter = '|')
+          AS (SELECT 'A' AS letter, 1 AS ones, false AS is_prime);
+        "
+      }
     }}
   ]
 }
