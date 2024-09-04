@@ -1,70 +1,62 @@
 ## Overview
 
-Need to pull [SA360 Reports](https://developers.google.com/search-ads/v2/reference/reports) in bulk, this is the workflow that does it.  It even lets you specify multiple agencies in a single pull.
- 
-## DV360 Report Endpoints
-
-This workflow uses the [requests API for SA360](https://developers.google.com/search-ads/v2/reference/reports/request), it provides the following interface:
-
-  * They **body** tag is exactly the same as the [API Request Body](https://developers.google.com/search-ads/v2/reference/reports/request#request-body) definition.
-  * For convenience, you can also specify [look back windows](https://github.com/google/bqflow/blob/main/bqflow/util/sa_api.py#L123) instead of absolute dates.
-  * For convenience, you can specify multiple **reportScopes** instead of the single [Report Scope](https://developers.google.com/search-ads/v2/reference/reports/request#request-body) provided by the API, all fields are compatible so you can scope each **reportScopes** entry report to different levels or all the same. Multiple report data in one task is aggregated into a single table.
-  * Agency level pulls are supported.
-  * The BigQuery schema is automatically generated.
+Need to pull [SA360 Reports](https://developers.google.com/search-ads/reporting/api/reference/rest) in bulk, this is the workflow that does it.  It even lets you specify multiple agencies in a single pull. The SA360 API has recently pivoted to a [Discovery Document based API](https://developers.google.com/search-ads/reporting/api/reference/rest), which is good news, we no longer need custom connectors.
  
 ## Execution
 
 ```
-python3 bqflow/bqflow/run.py workflow.json -s $SERVICE_JSON -p $PROJECT_ID
-```
+import argparse
+import textwrap
+
+from bqflow.util.google_api import API
+from bqflow.util.configuration import Configuration
 
 
-## Execution
+if __name__ == '__main__':
+  parser = argparse.ArgumentParser(
+    formatter_class=argparse.RawDescriptionHelpFormatter,
+    description=textwrap.dedent('''\
+      Simple example of calling the new SA360 API.
+      Example: python sa_example.py -u ~/Documents/user.json -cid 307323269 -lid 307323269 -q "SELECT customer.id FROM customer"
+  '''))
 
-```
-{
-  "tasks": [
-    { "dataset": {
-       "description":"Create Test dataset.",
-       "auth": "user",
-       "dataset": "test_sa360"
-    }},
-    { "sa_report":{
-      "description":"Test.",
-      "auth":"user",
-      "body":{
-        "reportType": "campaign",
-        "reportScopes": [
-          {
-            "agencyId": "20100000000000001"
-          },
-          {
-            "agencyId": "20200000000000002"
-          }
-        ],
-        "columns": [
-          { "columnName": "agency" },
-          { "columnName": "agencyId" },
-          { "columnName": "advertiser" },
-          { "columnName": "advertiserId" }
-        ],
-        "relativeTimeRange" : "LAST_30_DAYS",
-        "downloadFormat": "csv",
-        "maxRowsPerFile": 6000000,
-        "statisticsCurrency": "agency",
-        "verifySingleTimeZone": "false",
-        "includeRemovedEntities": "false"
-      },
-      "out":{
-        "bigquery":{
-          "auth":"user",
-          "dataset":"test_sa360",
-          "table":"Report_Test_SA360",
-          "header":true
-        }
-      }
-    }}
-  ]
-}
+  parser.add_argument('-login_id', '-lid', help='SA360 login identifier.', required=False, default=None)
+  parser.add_argument('-query', '-q', help='SA360 query.', required=True, default=None)
+  parser.add_argument('--project', '-p', help='Cloud ID of Google Cloud Project.', default=None)
+  parser.add_argument('--service', '-s', help='Path to SERVICE credentials json file.', default=None)
+  parser.add_argument('--client', '-c', help='Path to CLIENT credentials json file.', default=None)
+  parser.add_argument('--user', '-u', help='Path to USER credentials json file.', default=None)
 
+  args = parser.parse_args()
+
+  config = Configuration(
+    project=args.project,
+    service=args.service,
+    client=args.client,
+    user=args.user
+  )
+
+  api = {
+    'api':'searchads360',
+    'version': 'v0',
+    'auth': 'service' if args.service else 'user',
+    'iterate':True
+  }
+
+  if args.login_id:
+    api['headers'] = { 'login-customer-id':args.login_id }
+
+  count = 0
+  for customer in API(config, api).customers().listAccessibleCustomers().execute():
+    count += 1
+    print('CUSTOMER:', customer)
+
+    for row in API(config, api).customers().searchAds360().search(
+      customerId=customer.replace('customers/', ''),
+      body={'query': args.query}
+    ).execute():
+      print('QUERY:', row)
+
+  if not count:
+    print('No Customers')
 ```
