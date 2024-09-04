@@ -18,11 +18,11 @@ Use these as a reference to learn about workflows and time saving patterns.
    1. [[Calling An API In Batches|Calling An API In Batches]]
 
 # Simple Architecture
-   1. [auth.py](/google/bqflow/blob/main/bqflow/auth.py) - Helper to generate optional user credentials.
+   1. [auth.py](/google/bqflow/blob/main/auth.py) - Helper to generate optional user credentials.
    1. [config.py](/google/bqflow/blob/main/bqflow/config.py) - Authentication scopes.
-   1. [run.py](/google/bqflow/blob/main/bqflow/run.py) - The main script for executing workflows.
-   1. [schedule_local.py](/google/bqflow/blob/main/bqflow/schedule_local.py) - A script that reads workflows from VM local drive, see [VM Runner](https://github.com/google/bqflow#vm-runner-script). Run on a schedule.
-   1. [schedule_drive.py](/google/bqflow/blob/main/bqflow/schedule_drive.py) - A script that reads workflows from drive, see [Drive Runner](https://github.com/google/bqflow#drive-runner-script). Run on a schedule.
+   1. [run.py](/google/bqflow/blob/main/run.py) - The main script for executing workflows.
+   1. [schedule_local.py](/google/bqflow/blob/main/schedule_local.py) - A script that reads workflows from VM local drive, see [VM Runner](https://github.com/google/bqflow#vm-runner-script). Run on a schedule.
+   1. [schedule_drive.py](/google/bqflow/blob/main/schedule_drive.py) - A script that reads workflows from drive, see [Drive Runner](https://github.com/google/bqflow#drive-runner-script). Run on a schedule.
    1. [task](/google/bqflow/blob/main/bqflow/task/) - Folder containing all workflow task functions. __Add new task code here.__
    1. [util](/google/bqflow/blob/main/bqflow/util/) - Folder containing common functions used by tasks. __Add new generic code here.__ 
 
