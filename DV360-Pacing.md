@@ -13,7 +13,7 @@
         "filters": {
           "FILTER_PARTNER": {
             "single_cell":true,
-            "values":["1487333"]
+            "values":["1234"]
           }
         },
         "body":{
