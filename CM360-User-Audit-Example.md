@@ -1,5 +1,3 @@
-Performing a user audit for CM360.
-
 ```json
 {
   "script":{
